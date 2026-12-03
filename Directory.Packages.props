@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
     <AspnetVersion>10.0.14</AspnetVersion>
-    <LightVersion>2.0.2</LightVersion>
+    <LightVersion>2.1.0</LightVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- Microsoft -->
