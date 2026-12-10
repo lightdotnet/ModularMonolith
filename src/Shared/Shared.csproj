@@ -18,6 +18,7 @@
 	<PackageReference Include="Lightsoft.Result" />
 	<PackageReference Include="Lightsoft.SharedKernel" />
 	<PackageReference Include="Mapster" />
+	<PackageReference Include="Microsoft.Extensions.Configuration" />
   </ItemGroup>
 
 </Project>
