@@ -12,7 +12,7 @@ This file is the entry point for every Claude Code session in this repository. R
 
 This branch (`dev/core`) holds the **core of the StarterKit Modular Monolith template**: the reusable C#/.NET framework building blocks, one composition-root host (the only deployable) plus the .NET Aspire app host and service defaults that run it in local development, two business modules (Identity — the reference module — and Notifications), and the per-provider migrator apps, plus their tests. It contains no other business modules, and one client app — `clients/admin`, a Next.js admin console consuming the Identity and Notifications APIs over HTTP (outside the .NET solution; see [clients/admin/CLAUDE.md](clients/admin/CLAUDE.md)). Don't assume anything else exists; verify before describing structure.
 
-- **One solution** — `StarterKit.slnx` at the repo root, targeting .NET 10 (`net10.0`), with solution folders `/Solution Items/` (the root build props), `/src/_framework/`, `/src/` (the host-level projects), `/src/identity-module/`, `/src/notifications-module/`, `/src/_migrations/`, and `/tests/`.
+- **One solution** — `StarterKit.slnx` at the repo root, targeting .NET 11 (`net11.0`), with solution folders `/Solution Items/` (the root build props), `/src/_framework/`, `/src/` (the host-level projects), `/src/identity-module/`, `/src/notifications-module/`, `/src/_migrations/`, and `/tests/`.
 - **Flat layout** — every project sits directly under `src/` (or `tests/`) (the migrators under `src/Migrations/`). Framework and module projects use a short folder name (`src/Shared`, `src/Identity`); the host-level projects, directly in the `/src/` solution folder, use their full `StarterKit.*` name as the folder name, Aspire-style (`src/StarterKit.WebApi`, `src/StarterKit.AppHost`, `src/StarterKit.ServiceDefaults`). Assembly/root namespaces carry the full name: `StarterKit.<Project>` for framework and host-level projects, `StarterKit.Modules.<Module>[.Contracts|.Web]` for module projects. The migrator assemblies keep their folder names.
 
 | Project | Assembly | Responsibility |
@@ -41,7 +41,7 @@ Consequences:
   - Framework: `Infrastructure → Shared`, `Persistence → Shared`, `EventBusMassTransitRabbitMQ → Shared`; `Shared` references no solution project; no framework project references a module, the host-level projects, or a migrator.
   - Modules: a `<Module>.Contracts` project references only `Shared`; a module's implementation references its own `.Contracts` plus framework projects, and other modules only through their `.Contracts`; a module's `.Web` project references its own module plus framework projects. No module references `StarterKit.WebApi`, `StarterKit.AppHost`, `StarterKit.ServiceDefaults`, or a migrator.
   - Outside a module's own projects and its test project, only the composition roots reference a module's implementation — `StarterKit.WebApi` and the migrators under `src/Migrations/` — and only `StarterKit.WebApi` references a module's `.Web` project.
-  - Aspire: `StarterKit.AppHost` references only the host (`StarterKit.WebApi`); `StarterKit.ServiceDefaults` references no solution project, and only `StarterKit.WebApi` references it. Nothing else references either one.
+  - Aspire: `StarterKit.AppHost` references no solution project — it runs the host (`StarterKit.WebApi`) from its project path (`AddDotnetProject`); `StarterKit.ServiceDefaults` references no solution project, and only `StarterKit.WebApi` references it. Nothing references either one otherwise.
 - Modules talk to each other only through a `<Module>.Contracts` seam, a domain event, an integration event, or a denormalized snapshot — the framework must not force anything else.
 - Keep the framework small: a building block belongs in a framework project only if it is genuinely reused across modules; anything specific to one module stays in that module.
 
@@ -146,4 +146,4 @@ The short-form rules; the detail behind them is in [coding-conventions.md](docs/
 | "Run a ROT review of .claude" | [.claude/ROT.md](.claude/ROT.md) |
 
 ---
-_Last synced: 2026-10-01_
+_Last synced: 2026-12-22_

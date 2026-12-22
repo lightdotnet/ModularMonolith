@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- A .NET SDK that targets `net10.0`.
+- A .NET SDK that targets `net11.0`.
 - A reachable database matching the configured `DbProvider` (see Running Locally below) if running the host against a real database — no external service is required just to run the test suite.
 - A container runtime (e.g. Docker) to run the API under the Aspire app host, which starts Redis and RabbitMQ containers.
 - The `dotnet-ef` tool for migration work — see [migrations.md § Update Tools](migrations.md#update-tools).
@@ -38,14 +38,14 @@ An existing developer database that no longer matches the current migration ids 
 
 ## Running Tests
 
-The root `global.json` selects the Microsoft.Testing.Platform runner for `dotnet test` (required on the .NET 10 SDK):
+The root `global.json` selects the Microsoft.Testing.Platform runner for `dotnet test` (required since the .NET 10 SDK):
 
 ```
 dotnet test --solution StarterKit.slnx
 dotnet test --project tests/Identity.Tests/Identity.Tests.csproj
 ```
 
-Narrow a run by passing runner options after `--`, e.g. `-- --filter-class <FullyQualifiedClassName>` or `-- --filter-method <FullyQualifiedMethodName>`; a built test project's executable (`tests/<Project>/bin/Debug/net10.0/<Project>.exe`) accepts the same options directly.
+Narrow a run by passing runner options after `--`, e.g. `-- --filter-class <FullyQualifiedClassName>` or `-- --filter-method <FullyQualifiedMethodName>`; a built test project's executable (`tests/<Project>/bin/Debug/net11.0/<Project>.exe`) accepts the same options directly.
 
 No external database or service is needed. Test conventions and coverage: [coding-conventions.md § Testing Conventions](coding-conventions.md#testing-conventions).
 
@@ -81,4 +81,4 @@ Which project owns what: [../architecture/architecture.md § Layering](../archit
 <!-- manual: content below this line is human-authored and must be preserved verbatim during sync -->
 
 ---
-_Last synced: 2026-10-01_
+_Last synced: 2026-12-22_

@@ -198,7 +198,7 @@ Access tokens are renewed through `POST api/v1/auth/token/refresh`. The client's
 
 | Layer | Stack |
 |---|---|
-| Runtime | ASP.NET Core (C#), `net10.0` |
+| Runtime | ASP.NET Core (C#), `net11.0` |
 | Architecture | Modular Monolith — see [Structure](#structure) |
 | Data access | EF Core — provider-configurable via `DbProvider` (`InMemory` / `PostgreSQL` / `MSSQL` / `Sqlite`) |
 | Authentication | ASP.NET Core Identity; self-issued JWT (Bearer) for the API; cookie for the Razor Pages; optional Microsoft Entra ID (OIDC) external login |
@@ -226,4 +226,4 @@ Package versions are managed centrally in [Directory.Packages.props](Directory.P
 MIT — see [LICENSE](LICENSE).
 
 ---
-_Last synced: 2026-10-13_
+_Last synced: 2026-12-22_

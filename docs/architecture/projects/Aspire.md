@@ -27,12 +27,14 @@ The .NET Aspire integration is two projects in the `/src/` solution folder:
 
 | Resource | Kind | Wiring |
 |---|---|---|
-| `api` | project (`StarterKit.WebApi`) | Receives the cache and bus settings below as environment variables and waits for `redis` and `rabbitmq` |
+| `api` | project (`StarterKit.WebApi`), added from its project path with `AddDotnetProject` | Receives the cache and bus settings below as environment variables and waits for `redis` and `rabbitmq` |
 | `redis` | Redis container, host port 6379, data volume | `api` gets `Caching__Provider=redis`, `Caching__RedisHost`, and `Caching__RedisPassword` (the resource's generated password) |
 | `rabbitmq` | RabbitMQ container, host port 5672, management plugin, data volume | `api` gets `RabbitMQ__Enable=true`, `RabbitMQ__Host`, `RabbitMQ__Username`, and `RabbitMQ__Password` (the resource's credentials) |
-| `next-admin` | executable: `pnpm dev` in `clients/admin`, HTTP endpoint on port 3000 | References `api` (`WithReference`) |
+| `next-admin` | executable: `pnpm dev` in `clients/admin`, HTTP endpoint on port 3000, passed to the dev server as `PORT`, not proxied | References `api` (`WithReference`) |
 
 The host ports are pinned because the API reads fixed host settings (`Caching:RedisHost`, `RabbitMQ:Host`), not Aspire connection strings.
+
+`next-admin` is not proxied, so the dev server itself listens on port 3000. The admin client builds absolute URLs from the incoming request URL (the Microsoft external-login `redirectUri`, which must match Identity.Web's `AllowedRedirectUris` exactly, and its redirects), and a Server Action `redirect()` makes Next.js fetch the target page from `localhost` server-side; behind an Aspire proxy both would reach a port other than the one the browser uses.
 
 ## How StarterKit.WebApi Uses the Service Defaults
 
@@ -61,14 +63,15 @@ Under the AppHost the API therefore uses the Redis cache and the RabbitMQ bus. R
 
 | Project | Depends on | Type (project/package/SDK) | Why |
 |---|---|---|---|
-| `StarterKit.AppHost` | `StarterKit.WebApi` | project | The `api` resource (`Projects.StarterKit_WebApi`) |
-| `StarterKit.AppHost` | `Aspire.AppHost.Sdk` | project SDK | Aspire hosting and the dashboard |
+| `StarterKit.AppHost` | `Microsoft.NET.Sdk` | project SDK | Plain console application |
+| `StarterKit.AppHost` | `Aspire.Hosting.AppHost` | package | Aspire hosting and the dashboard |
+| `StarterKit.AppHost` | `Aspire.Hosting.Dotnet` | package | The `api` resource (`AddDotnetProject`, from `StarterKit.WebApi`'s project path) |
 | `StarterKit.AppHost` | `Aspire.Hosting.Redis`, `Aspire.Hosting.RabbitMQ` | package | The `redis` and `rabbitmq` resources |
 | `StarterKit.ServiceDefaults` | `Microsoft.AspNetCore.App` | framework reference | Health-check endpoint mapping |
 | `StarterKit.ServiceDefaults` | `Microsoft.Extensions.Http.Resilience`, `Microsoft.Extensions.ServiceDiscovery` | package | HttpClient resilience and service discovery |
 | `StarterKit.ServiceDefaults` | `OpenTelemetry.Extensions.Hosting`, `OpenTelemetry.Exporter.OpenTelemetryProtocol`, `OpenTelemetry.Instrumentation.AspNetCore`, `OpenTelemetry.Instrumentation.Http`, `OpenTelemetry.Instrumentation.Runtime` | package | Telemetry and the OTLP exporter |
 
-`StarterKit.ServiceDefaults` references no solution project. Both projects version their Aspire and OpenTelemetry dependencies themselves (`ManagePackageVersionsCentrally=false`) rather than through `Directory.Packages.props` — see [dependency-graph.md § Version Mismatches](../dependency-graph.md#version-mismatches). Full reference graph: [dependency-graph.md](../dependency-graph.md).
+Neither project references a solution project. Both projects version their Aspire and OpenTelemetry dependencies themselves (`ManagePackageVersionsCentrally=false`) rather than through `Directory.Packages.props` — see [dependency-graph.md § Version Mismatches](../dependency-graph.md#version-mismatches). Full reference graph: [dependency-graph.md](../dependency-graph.md).
 
 ## Depended On By
 
@@ -89,4 +92,4 @@ No framework project, module, migrator, or test project references either one.
 <!-- manual: content below this line is human-authored and must be preserved verbatim during sync -->
 
 ---
-_Last synced: 2026-10-01_
+_Last synced: 2026-12-22_

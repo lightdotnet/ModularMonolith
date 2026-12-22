@@ -73,7 +73,7 @@ Package versions: `Directory.Packages.props`. Full reference graph: [dependency-
 
 ## Depended On By
 
-`StarterKit.AppHost` references it, to run it as the `api` resource — see [Aspire](Aspire.md). No other project references it. Tests do not reference it.
+No project references it. `StarterKit.AppHost` runs it from its project path as the `api` resource — see [Aspire](Aspire.md). Tests do not reference it.
 
 ## Notable Conventions
 
@@ -84,4 +84,4 @@ Package versions: `Directory.Packages.props`. Full reference graph: [dependency-
 <!-- manual: content below this line is human-authored and must be preserved verbatim during sync -->
 
 ---
-_Last synced: 2026-09-30_
+_Last synced: 2026-12-22_

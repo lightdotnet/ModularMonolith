@@ -4,7 +4,7 @@ The short-form framework rules (packages, errors, API responses, DDD, events, DI
 
 ## Build & Tooling
 
-- `Directory.Build.props` sets `net10.0`, `ImplicitUsings=enable`, and `Nullable=enable` for every project.
+- `Directory.Build.props` sets `net11.0`, `ImplicitUsings=enable`, and `Nullable=enable` for every project.
 - Central package management via `Directory.Packages.props` (`ManagePackageVersionsCentrally=true`, `CentralPackageTransitivePinningEnabled=false`). The projects that opt out — the test projects through `tests/ModuleTests.props`, the migration projects, `StarterKit.ServiceDefaults`, and `StarterKit.AppHost` — are listed in [dependency-graph.md § Version Mismatches](../architecture/dependency-graph.md#version-mismatches).
 - Vendor `Lightsoft.*` (namespace `Light.*`) types are a fixed external API, not renameable/refactorable project code.
 
@@ -59,4 +59,4 @@ The short-form framework rules (packages, errors, API responses, DDD, events, DI
 <!-- manual: content below this line is human-authored and must be preserved verbatim during sync -->
 
 ---
-_Last synced: 2026-10-01_
+_Last synced: 2026-12-22_
