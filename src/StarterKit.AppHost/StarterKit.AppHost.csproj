@@ -12,6 +12,7 @@
     <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
     <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.2" />
     <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.2" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
