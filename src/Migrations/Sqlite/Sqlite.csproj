@@ -3,6 +3,9 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <!-- NuGet package IDs are case-insensitive: the default PackageId "Sqlite" collides with the
+         "SQLite" package that SQLitePCLRaw 3.x depends on, which restore reports as a cycle (NU1108). -->
+    <PackageId>StarterKit.Migrations.Sqlite</PackageId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,9 +26,7 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(AspnetVersion)" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="$(AspnetVersion)" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="$(AspnetVersion)" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="$(AspnetVersion)" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="$(AspnetVersion)" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(AspnetVersion)" />
   </ItemGroup>
 
   <ItemGroup>
