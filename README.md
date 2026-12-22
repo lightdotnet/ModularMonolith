@@ -31,7 +31,7 @@ The required environment variables are described in [clients/admin/docs/conventi
 The repository packs into one NuGet template package, `ModularMonolith.Solution.Template`. Pack it from the repo root, install it, and generate from it:
 
 ```bash
-nuget pack ModularMonolith.nuspec -NoDefaultExcludes      # -NoDefaultExcludes keeps the dot-folders (.template.config) in the package
+nuget pack ModularMonolith.nuspec -NoDefaultExcludes -Properties NoWarn=NU5110,NU5111      # -NoDefaultExcludes keeps the dot-folders (.template.config) in the package; NoWarn silences the deploy-script (.ps1) warnings
 dotnet new install ./ModularMonolith.Solution.Template.<version>.nupkg
 
 dotnet new mm-sln -n MyApp          # a whole solution; "StarterKit" is renamed to MyApp

@@ -31,6 +31,7 @@
   <files>
     <file src="README.md" />
     <file src=".template.config\icon.png" />
-    <file src=".\**" target="content" exclude="**\bin\**;**\obj\**;**\.git\**;**\.github\**;**\.claude\**;**\*.user;**\.vs\**;**\.vscode\**;**\.gitignore;**\sample\**;**\logs\**;**\node_modules\**;**\TestResults\**;**\.next\**;**\coverage\**;**\dist\**;**\*.nupkg;**\*.snupkg;" />
+    <!-- Local env files hold secrets and must never ship, even with -NoDefaultExcludes; .env.example still does. -->
+    <file src=".\**" target="content" exclude="**\bin\**;**\obj\**;**\.git\**;**\.github\**;**\.claude\**;**\*.user;**\.vs\**;**\.vscode\**;**\.gitignore;**\sample\**;**\logs\**;**\node_modules\**;**\TestResults\**;**\.next\**;**\coverage\**;**\dist\**;**\*.nupkg;**\*.snupkg;**\.env;**\.env.local;**\.env.*.local;" />
   </files>
 </package>
