@@ -3,7 +3,7 @@
   <metadata>
     <id>ModularMonolith.Solution.Template</id>
     <title>ASP.NET Core Modular Monolith Solution Template</title>
-    <version>2.1.0</version>
+    <version>2.2.0</version>
     <authors>minhvu</authors>
     <description>
       StarterKit modular monolith template pack for ASP.NET Core on .NET 10. Contains the
