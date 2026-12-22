@@ -4,6 +4,11 @@
 	<RootNamespace>StarterKit.Modules.Identity.Web</RootNamespace>
 	<AssemblyName>StarterKit.Modules.Identity.Web</AssemblyName>
 	<UserSecretsId>StarterKit.Identity.Web</UserSecretsId>
+	<!-- The .NET 11 SDK generates the Hot Reload browser-tools module at a fixed path
+	     (_framework/Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js) for every Web SDK project.
+	     StarterKit.WebApi references this project and generates its own copy, so the duplicate fails
+	     the host's static-web-assets build. Turn it off here; the co-hosting WebApi keeps it. -->
+	<EnableHotReloadInRuntimeConfigDevFile>false</EnableHotReloadInRuntimeConfigDevFile>
   </PropertyGroup>
 
   <ItemGroup>
