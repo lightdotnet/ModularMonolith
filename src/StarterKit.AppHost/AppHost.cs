@@ -4,8 +4,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 // in-memory cache and the no-op event bus. Host ports below are pinned because the API
 // reads fixed host/port settings (Caching:RedisHost, RabbitMQ:Host) rather than Aspire
 // connection strings.
-var api = builder.AddProject<Projects.StarterKit_WebApi>("api");
-
+var api = builder.AddDotnetProject("api", "../StarterKit.WebApi/StarterKit.WebApi.csproj");
+/*
 // Redis: distributed cache (Caching section).
 var redis = builder.AddRedis("redis", port: 6379)
     .WithDataVolume();
@@ -27,12 +27,12 @@ api
     .WithEnvironment("RabbitMQ__Username", rabbitmq.Resource.UserNameReference)
     .WithEnvironment("RabbitMQ__Password", rabbitmq.Resource.PasswordParameter)
     .WaitFor(rabbitmq);
-
+*/
 var nextjs = builder.AddExecutable("next-admin",
         "pnpm",
         "../../clients/admin",
         "dev")
-    .WithHttpEndpoint(port: 3000);
+    .WithHttpEndpoint(port: 3000, env: "PORT", isProxied: false);
 
 nextjs
     .WithReference(api);
